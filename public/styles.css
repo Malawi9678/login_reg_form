@@ -1,0 +1,515 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+}
+
+.form-wrapper {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.form-container {
+    padding: 40px;
+    display: none;
+    animation: slideIn 0.3s ease-out;
+}
+
+.form-container.active {
+    display: block;
+}
+
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-weight: 600;
+    font-size: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding: 15px 50px 15px 20px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6c757d;
+    padding: 5px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    color: #495057;
+    background-color: rgba(108, 117, 125, 0.1);
+}
+
+.password-toggle:focus {
+    outline: none;
+    color: #495057;
+    background-color: rgba(108, 117, 125, 0.15);
+}
+
+.password-toggle svg {
+    transition: all 0.2s ease;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+.switch-form {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+.switch-form a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.switch-form a:hover {
+    text-decoration: underline;
+}
+
+/* Password Strength Indicator */
+.password-strength {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.password-strength.show {
+    display: block;
+    animation: fadeInUp 0.3s ease-out;
+}
+
+.password-strength.very-weak {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.1) 0%, rgba(244, 67, 54, 0.05) 100%);
+    border: 1px solid rgba(244, 67, 54, 0.3);
+    color: #c62828;
+}
+
+.password-strength.weak {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.1) 0%, rgba(255, 152, 0, 0.05) 100%);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+    color: #e65100;
+}
+
+.password-strength.fair {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%);
+    border: 1px solid rgba(255, 193, 7, 0.3);
+    color: #f57f17;
+}
+
+.password-strength.good {
+    background: linear-gradient(135deg, rgba(156, 39, 176, 0.1) 0%, rgba(156, 39, 176, 0.05) 100%);
+    border: 1px solid rgba(156, 39, 176, 0.3);
+    color: #6a1b9a;
+}
+
+.password-strength.strong {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    color: #2e7d32;
+}
+
+.password-strength.very-strong {
+    background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(33, 150, 243, 0.05) 100%);
+    border: 1px solid rgba(33, 150, 243, 0.3);
+    color: #1976d2;
+}
+
+.password-strength-bar {
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, rgba(224, 224, 224, 0.3) 0%, rgba(224, 224, 224, 0.5) 100%);
+    border-radius: 3px;
+    margin: 8px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.password-strength-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.password-strength-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+    animation: shimmer 2s infinite;
+}
+
+.password-strength-fill.very-weak {
+    width: 16.66%;
+    background: linear-gradient(90deg, #f44336 0%, #ef5350 100%);
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.3);
+}
+
+.password-strength-fill.weak {
+    width: 33.33%;
+    background: linear-gradient(90deg, #ff9800 0%, #ffb74d 100%);
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+}
+
+.password-strength-fill.fair {
+    width: 50%;
+    background: linear-gradient(90deg, #ffc107 0%, #ffca28 100%);
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+.password-strength-fill.good {
+    width: 66.66%;
+    background: linear-gradient(90deg, #9c27b0 0%, #ab47bc 100%);
+    box-shadow: 0 0 10px rgba(156, 39, 176, 0.3);
+}
+
+.password-strength-fill.strong {
+    width: 83.33%;
+    background: linear-gradient(90deg, #4caf50 0%, #66bb6a 100%);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.password-strength-fill.very-strong {
+    width: 100%;
+    background: linear-gradient(90deg, #2196f3 0%, #42a5f5 100%);
+    box-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+}
+
+.password-feedback {
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.password-feedback ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.password-feedback li {
+    margin: 3px 0;
+    position: relative;
+    padding: 2px 0;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.password-feedback li:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding-left: 4px;
+}
+
+.password-feedback li::marker {
+    color: currentColor;
+}
+
+/* Enhanced validation error styling */
+.password-strength.validation-error {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.15) 0%, rgba(244, 67, 54, 0.08) 100%);
+    border: 1px solid rgba(244, 67, 54, 0.4);
+    color: #c62828;
+    box-shadow: 0 2px 8px rgba(244, 67, 54, 0.1);
+}
+
+.password-strength.validation-error .password-strength-fill {
+    background: linear-gradient(90deg, #f44336 0%, #d32f2f 100%);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.success-content {
+    text-align: center;
+}
+
+.success-content h2 {
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.success-content p {
+    margin-bottom: 30px;
+    color: #666;
+    font-size: 16px;
+}
+
+/* Toast Notifications */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.toast {
+    background: white;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid #28a745;
+    animation: slideInRight 0.3s ease-out;
+    min-width: 300px;
+}
+
+.toast.error {
+    border-left-color: #dc3545;
+}
+
+.toast.warning {
+    border-left-color: #ffc107;
+}
+
+.toast .toast-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.toast .toast-message {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Loading state */
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.loading {
+    position: relative;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .form-container {
+        padding: 30px 25px;
+    }
+    
+    .form-container h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+    
+    .form-group input,
+    .password-input-wrapper input {
+        padding: 12px 45px 12px 15px;
+        font-size: 14px;
+    }
+    
+    .password-toggle {
+        right: 10px;
+        padding: 3px;
+    }
+    
+    .password-toggle svg {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .btn {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .password-strength {
+        padding: 10px;
+        font-size: 12px;
+    }
+    
+    .password-feedback {
+        font-size: 11px;
+    }
+    
+    #toast-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    .toast {
+        min-width: auto;
+        margin-bottom: 8px;
+    }
+}

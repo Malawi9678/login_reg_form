@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register & Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <!-- Registration Form -->
+            <div id="register-form" class="form-container active">
+                <h2>Create Account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <input type="text" id="registerName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="registerEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input-wrapper">
+                            <input type="password" id="registerPassword" placeholder="Password" required>
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('registerPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="eye-open" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <circle class="eye-open" cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <path class="eye-closed" d="m1 1 22 22M9.584 9.587a2 2 0 0 0 2.828 2.826M21.177 21.177a10 10 0 0 1-8.177-9.177M1 1l5.453 5.453m0 0A10 10 0 0 0 12 17a10 10 0 0 0 8.177-2.177M6.453 6.453L1 1" stroke="currentColor" stroke-width="2" style="display: none;"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div id="password-strength" class="password-strength"></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('confirmPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="eye-open" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <circle class="eye-open" cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <path class="eye-closed" d="m1 1 22 22M9.584 9.587a2 2 0 0 0 2.828 2.826M21.177 21.177a10 10 0 0 1-8.177-9.177M1 1l5.453 5.453m0 0A10 10 0 0 0 12 17a10 10 0 0 0 8.177-2.177M6.453 6.453L1 1" stroke="currentColor" stroke-width="2" style="display: none;"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </form>
+                <p class="switch-form">
+                    Already have an account? 
+                    <a href="#" onclick="switchToLogin()">Sign in</a>
+                </p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="form-container">
+                <h2>Welcome Back</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="password-input-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                            <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path class="eye-open" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <circle class="eye-open" cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                                    <path class="eye-closed" d="m1 1 22 22M9.584 9.587a2 2 0 0 0 2.828 2.826M21.177 21.177a10 10 0 0 1-8.177-9.177M1 1l5.453 5.453m0 0A10 10 0 0 0 12 17a10 10 0 0 0 8.177-2.177M6.453 6.453L1 1" stroke="currentColor" stroke-width="2" style="display: none;"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                </form>
+                <p class="switch-form">
+                    Don't have an account? 
+                    <a href="#" onclick="switchToRegister()">Create one</a>
+                </p>
+            </div>
+
+            <!-- Success Message -->
+            <div id="success-message" class="form-container">
+                <div class="success-content">
+                    <h2>Welcome!</h2>
+                    <p id="user-info"></p>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
